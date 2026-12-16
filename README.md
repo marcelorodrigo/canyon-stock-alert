@@ -14,7 +14,7 @@ Before using the script, there are a few parameters you must adjust in the `.ENV
 
 ## Usage
 
-To run the script, ensure you have **Node.js v18** or above installed on your system. Then follow these steps:
+To run the script, ensure you have **Node.js v22.22** or above installed on your system (jsdom requires 22.22.2+, 24.15+, or 26+). Then follow these steps:
 
 1. Run `pnpm install` to install the required dependencies.
 2. Execute `pnpm run env` to create a default `.ENV` file. (or manually copy it from `.env_sample`)

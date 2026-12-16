@@ -13,5 +13,5 @@ export function isSizeAvailable(html: string, size: string): boolean | null {
 
     const isUnpurchasable = element.classList.contains('productConfiguration__selectVariant--unpurchasable')
     const label = element.textContent ?? ''
-    return !isUnpurchasable && !/sold out|notify/i.test(label)
+    return !isUnpurchasable && !/sold\s*out|notify me/i.test(label)
 }
