@@ -47,11 +47,12 @@ describe('isSizeAvailable', () => {
     });
 
     it('ignores geometry table buttons with the same data-product-size', () => {
-        const html = `<table class="geometryTable"><thead><tr>
+        const geometry = `<table class="geometryTable"><thead><tr>
             <th class="geometryTable__headingData" data-product-size="L">
                 <button class="geometryTable__sizeButton" data-size="L">L</button>
             </th>
         </tr></thead></table>`;
-        expect(isSizeAvailable(html, 'L')).toBeNull();
+        expect(isSizeAvailable(soldOutHtml + geometry, 'L')).toBe(false);
+        expect(isSizeAvailable(geometry, 'L')).toBeNull();
     });
 });

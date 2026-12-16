@@ -57,6 +57,8 @@ const sendMessage = async (message: string): Promise<void> => {
 };
 
 const checkBikeAvailability = async (): Promise<void> => {
+    const size = process.env.BIKE_SIZE!
+
     if (Date.now() - lastUptimeCheckDate > 12 * 60 * 60 * 1000) {
         lastUptimeCheckDate = Date.now()
         await sendMessage('Monitor is still working')
@@ -71,10 +73,10 @@ const checkBikeAvailability = async (): Promise<void> => {
                 continue
             }
             const html: string = await response.text()
-            const available = isSizeAvailable(html, process.env.BIKE_SIZE!)
+            const available = isSizeAvailable(html, size)
 
             if (available === null) {
-                log(`Size ${process.env.BIKE_SIZE} not found at ${url}`)
+                log(`Size ${size} not found at ${url}`)
                 continue
             }
 

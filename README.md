@@ -23,7 +23,7 @@ To run the script, ensure you have **Node.js v18** or above installed on your sy
 
 The script will periodically check for the availability of the specified bike size. If the desired size becomes available, you will receive a notification on Telegram. Additionally, the script will send a status message every 12 hours to confirm that it's running as expected.
 
-The script looks at the size picker on each product page. If the desired size button is present and not marked as sold out, it sends a notification. If the size is not offered on that page, it logs a warning and does not alert.
+The script looks at the size picker on each product page. If the desired size button is present and not marked as sold out, it sends a notification. If the size is not offered on that page, it logs it and does not alert.
 
 ## Contributing
 

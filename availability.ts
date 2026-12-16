@@ -1,5 +1,6 @@
 import { JSDOM } from 'jsdom'
 
+// Returns null when the size is not offered on this page.
 export function isSizeAvailable(html: string, size: string): boolean | null {
     const { document } = new JSDOM(html).window
     const element = document.querySelector(
