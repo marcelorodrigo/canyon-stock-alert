@@ -1,6 +1,5 @@
 import fs from 'fs'
 import express, {Express} from 'express'
-import { JSDOM } from 'jsdom'
 import dotenv from 'dotenv'
 dotenv.config()
 
@@ -12,6 +11,7 @@ if(!fs.existsSync('.env')) {
 
 const app: Express = express()
 import * as validations from './validations'
+import { isSizeAvailable } from './availability'
 validations.validateEnv()
 
 const interval: number = process.env.INTERVAL ? parseInt(process.env.INTERVAL) : 6
@@ -57,8 +57,6 @@ const sendMessage = async (message: string): Promise<void> => {
 };
 
 const checkBikeAvailability = async (): Promise<void> => {
-    let isBikeAvailableToBuy: boolean = false;
-
     if (Date.now() - lastUptimeCheckDate > 12 * 60 * 60 * 1000) {
         lastUptimeCheckDate = Date.now()
         await sendMessage('Monitor is still working')
@@ -68,17 +66,19 @@ const checkBikeAvailability = async (): Promise<void> => {
         try {
             log('Fetching ' + url);
             const response: Response = await fetchWithTimeout(url)
+            if (!response.ok) {
+                log(`Unexpected response ${response.status} from ${url}`)
+                continue
+            }
             const html: string = await response.text()
-            const {document} = new JSDOM(html).window
-            const element = document.querySelector(`.productConfiguration__optionListItem .productConfiguration__selectVariant[data-product-size="${process.env.BIKE_SIZE}"]`)
+            const available = isSizeAvailable(html, process.env.BIKE_SIZE!)
 
-            let desiredSize: string | null = null
-            if (element) {
-                desiredSize = element.innerHTML
-                isBikeAvailableToBuy = !desiredSize.includes('Notify')
+            if (available === null) {
+                log(`Size ${process.env.BIKE_SIZE} not found at ${url}`)
+                continue
             }
 
-            if (isBikeAvailableToBuy) {
+            if (available) {
                 await sendMessage('The wait is over, your bike is in stock! Go to ' + url)
             }
         } catch (error) {

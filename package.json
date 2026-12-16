@@ -6,7 +6,7 @@
   "scripts": {
     "start": "ts-node index.ts",
     "env": "cp .env.sample .env && open .env",
-    "test": "jest"
+    "test": "NODE_OPTIONS=--experimental-vm-modules jest"
   },
   "repository": {
     "type": "git",

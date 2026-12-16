@@ -1,0 +1,16 @@
+import { JSDOM } from 'jsdom'
+
+export function isSizeAvailable(html: string, size: string): boolean | null {
+    const { document } = new JSDOM(html).window
+    const element = document.querySelector(
+        `.productConfiguration__optionListItem .productConfiguration__selectVariant[data-product-size="${size}"]`
+    )
+
+    if (!element) {
+        return null
+    }
+
+    const isUnpurchasable = element.classList.contains('productConfiguration__selectVariant--unpurchasable')
+    const label = element.textContent ?? ''
+    return !isUnpurchasable && !/sold out|notify/i.test(label)
+}
