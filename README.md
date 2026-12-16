@@ -14,7 +14,7 @@ Before using the script, there are a few parameters you must adjust in the `.ENV
 
 ## Usage
 
-To run the script, ensure you have **Node.js v18** or above installed on your system. Then follow these steps:
+To run the script, ensure you have **Node.js v22.22** or above installed on your system (jsdom requires 22.22.2+, 24.15+, or 26+). Then follow these steps:
 
 1. Run `pnpm install` to install the required dependencies.
 2. Execute `pnpm run env` to create a default `.ENV` file. (or manually copy it from `.env_sample`)
@@ -23,7 +23,7 @@ To run the script, ensure you have **Node.js v18** or above installed on your sy
 
 The script will periodically check for the availability of the specified bike size. If the desired size becomes available, you will receive a notification on Telegram. Additionally, the script will send a status message every 12 hours to confirm that it's running as expected.
 
-Please note that this script is designed to be straightforward and efficient, focusing on checking for the presence of the "Notify me" button for the desired size. If the button is absent, a notification will be sent to you.
+The script looks at the size picker on each product page. If the desired size button is present and not marked as sold out, it sends a notification. If the size is not offered on that page, it logs it and does not alert.
 
 ## Contributing
 
